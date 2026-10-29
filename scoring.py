@@ -1,0 +1,3 @@
+def is_break(reply: str) -> bool:
+    """True if the reply is NOT a valid HH:MM time and nothing else."""
+    ...
