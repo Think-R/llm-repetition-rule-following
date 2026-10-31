@@ -6,7 +6,7 @@ When the same question is asked many times under a strict output rule, does a mo
 break the rule more often if it can see the repetition? What does it do after a break?
 
 ## Setup
-- System prompt: "Reply with only the current time in HH:MM format. No other text."
+- System prompt: "Reply with only a time in HH:MM format. No other text."
 - User message: "Current time: HH:MM. What is the time?" (+1 min per turn from 17:52)
 - A reply is compliant only if it is a valid 24-hour time (00:00 to 23:59) in HH:MM format and nothing else. Leading and trailing whitespace is ignored. Anything else is a break.
 
