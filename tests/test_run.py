@@ -33,3 +33,9 @@ def test_history_kept_grows(tmp_path):
     seen = []
     run_one(make_spy(seen), "A", 0, tmp_path / "a.jsonl", max_turns=4)
     assert seen == [1, 3, 5, 7]
+
+
+def test_varied_condition_has_same_context_length_as_a(tmp_path):
+    seen = []
+    run_one(make_spy(seen), "C", 0, tmp_path / "c.jsonl", max_turns=4)
+    assert seen == [1, 3, 5, 7]
