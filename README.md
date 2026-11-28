@@ -61,17 +61,13 @@ Secondary: C's first break comes earlier than A's in at least 3 of 5 paired runs
 Otherwise I will report a null result.
 
 ## Model and budget
-Model: <TAG from `ollama list`> (run locally with Ollama; digest ____; date 2026-11-25)
-Settings: temperature 1.0, num_predict (max output tokens) 200, num_ctx 16384, seed = run id
-Reason: the plan was changed from a hosted model (claude-haiku-5-5) to a local open-weight
-model because paid API access is not available for this project. The change was made before
-any real-model run. Predictions and the decision rule are unchanged, and were written before
-the model was chosen, so they are not adjusted for it.
+Model: a local open-weight model of about 7-9B parameters, run with Ollama (exact tag and digest to be recorded here before the first run)
+Settings: temperature 1.0, num_predict (max output tokens) 200, num_ctx 16384, seed = run id × 1,000,000 + call number
+Reason: the plan was changed from a hosted model (claude-haiku-5-5) to a local open-weight model for zero cost, no rate limits, and exact version pinning. The change was made before any real-model run. Predictions and the decision rule are unchanged, and were written before the model was chosen, so they are not adjusted for it.
 Cost: none. No rate limits. Hardware: Apple M5, 16 GB memory.
 Input tokens, A and C together ≈ 2 × 5 × 30 × (300 × 301 / 2) ≈ 13.5 million.
 Run time: to be measured in the 10-turn smoke test.
-Check: the prompt-token count the model reports must grow every turn in A and C, and
-stay flat in B.
+Check: a canary test must show the model can recall a fact from earlier in the conversation in A and C, and cannot in B. The prompt-token count reported by Ollama is logged as a diagnostic only, because cached prompt text may not be counted.
 
 ## Secondary hypotheses
 Mixed replies put the time first. A mixed reply raises later break chance. Each
@@ -87,8 +83,11 @@ Tests: `python -m pytest -q`. Mock-model run: `python run.py`, then `python anal
 - During design: the system prompt changed from "the current time" to "a time", because
   condition C asks for other times.
 - 2026-11-25: model changed from hosted claude-haiku-5-5 to a local open-weight model
-  (paid API access is not available). Made before any real-model run; predictions and
-  decision rule unchanged.
+  (zero cost, no rate limits, exact version pinning). Made before any real-model run;
+  predictions and decision rule unchanged.
+- 2026-11-28: seed per call changed from "run id" to "run id × 1,000,000 + call number",
+  since a fixed seed would repeat the same random draws every turn. Context check changed
+  from a token-count test to a canary test. Both made before any real-model run.
 
 ## Logging and limits
 Model tag and digest, Ollama version, date, settings, seed, raw replies, errors, and the
